@@ -1,0 +1,8 @@
+Welcome to the **Treadle** wiki!
+
+## What is the Treadle
+ - [What is the Treadle Repl](What-is-the-Treadle-Repl)
+ - [Behavior of the Interpreter](Behavior-of-the-interpreter)
+ - [Instrumenting sizes](Signal-Instrumenting)
+ - [How it works](How-It-Works)
+
