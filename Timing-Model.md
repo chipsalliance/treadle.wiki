@@ -1,4 +1,5 @@
-#Timing
+# Timing
+
 The Treadle Execution Engine only sense of time is a current time.
 That time can be advanced by a method call `advanceTime`.
 Whenever advance time is called.
