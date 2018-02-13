@@ -5,4 +5,5 @@ Welcome to the **Treadle** wiki!
  - [Behavior of the Interpreter](Behavior-of-the-interpreter)
  - [Instrumenting sizes](Signal-Instrumenting)
  - [How it works](How-It-Works)
+ - [Timing Model](Timing-Model)
 
