@@ -7,4 +7,5 @@ Welcome to the **Treadle** wiki!
  - [Instrumenting sizes](Signal-Instrumenting)
  - [How it works](How-It-Works)
  - [Timing Model](Timing-Model)
+ - [DataStore Plugins](DataStore-Plugins)
 
