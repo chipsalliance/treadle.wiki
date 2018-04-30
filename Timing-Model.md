@@ -18,4 +18,9 @@ Whenever step is called in the tester, the time of the next Clock transition wil
 to that time. And the clock will be set to 1, the time will be incremented again and the clock will be set to 0.
 If multiple clocks fire at the next interval, multiple events will be returned.  
 
+## Combinational delay calcuation
+TODO: note how this is calculated
+This controls how much VCD time advances on evaluate circuit
+
+
 
