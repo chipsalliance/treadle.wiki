@@ -11,4 +11,4 @@ Black boxes are a way of extending the functionality of the Chisel/Firrtl circui
     1. Include whether the value represents a state transition
 
 ## The Treadle Black Box API
-A developer wishing to create a treadle blackbox must extend [ScalaBlackBox](src/main/scala/treadle/ScalaBlackBox.scala). A *ScalaBlackBoxFactory* must also be created, this factory is what creates instance of the black box for execution.
+A developer wishing to create a treadle blackbox must extend [ScalaBlackBox](https://github.com/freechipsproject/treadle/blob/master/src/main/scala/treadle/ScalaBlackBox.scala). A *ScalaBlackBoxFactory* must also be created, this factory is what creates instance of the black box for execution.
