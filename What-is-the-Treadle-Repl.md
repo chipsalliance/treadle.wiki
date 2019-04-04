@@ -10,4 +10,5 @@ To launch it for a local firrtl file myfile.fir use:
 There are many command line options available to see them all, add --help to the command line.
 
 ## The Repl commands
-To get started use the `help` command to see what the commands are. Currently 
+To get started use the `help` command to see what the commands are.
+For a fuller dsecription go to [TreadleRepl commands](TreadleRepl-commands)
