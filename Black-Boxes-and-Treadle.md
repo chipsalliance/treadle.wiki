@@ -14,4 +14,11 @@ A developer wishing to create a treadle blackbox must extend [ScalaBlackBox](htt
 | setParams | params | These are parameter values, the same as would be passed to a parameterized verilog black box. The implementation can use the values to configure the black box for this specific instance |
 | outputDependencies | outputName | DO NOT USE, this is an old method scheduled for deprecation |
 
+## Going forward.
+There are a couple of ideas that will probably be implemented soon.
 
+### Preserving Internal State
+The treadle engine use a `DataStore` object where it keeps track of the value of every `Symbol` in the circuit. We would like to provide a API that allows the implementor to keep the black box's internal state in that `DataStore`. When the snapshot/restore facility is used (currently a little known feature of REPL) these internal state variables would be restored properly.
+
+### VCD
+We would like to provide an API so the implementor can record internal state changes to VCD output. This would likely be predicated on the preserving internal state API above.
