@@ -14,6 +14,30 @@ A developer wishing to create a treadle blackbox must extend [ScalaBlackBox](htt
 | setParams | params | These are parameter values, the same as would be passed to a parameterized verilog black box. The implementation can use the values to configure the black box for this specific instance |
 | outputDependencies | outputName | DO NOT USE, this is an old method scheduled for deprecation |
 
+## The BlackBox factory
+Treadle uses the black box factory to generate an instance of the ScalaBlackBox code.
+The factory currently must be provided via an `OptionsManager` instead of the alternative command line strings based
+launcher.
+When using the ChiselTesters drivers to run tests this looks like.
+
+```scala
+class MyUnitTest extends FreeSpec with Matchers {
+  ...
+  val optionsManager: TesterOptionsManager = new TesterOptionsManager {
+    treadleOptions = treadleOptions.copy(
+      blackBoxFactories = treadleOptions.blackBoxFactories :+ new MyBlackBoxFactory
+    )
+  }
+
+  "circuit with scala black box should run" in {
+    iotesters.Driver.execute( () => new MyCircuitWithBlackBox, optionsManager){ c =>
+      new MyBlackBoxPeekPokeTester(c)
+    } should be (true)
+  }
+}
+```
+
+For a full example see [chisel-testers AccumBlackBoxSpec](https://github.com/freechipsproject/chisel-testers/blob/master/src/test/scala/examples/AccumBlackBoxSpec.scala)
 ## Going forward.
 There are a couple of ideas that will probably be implemented soon.
 
