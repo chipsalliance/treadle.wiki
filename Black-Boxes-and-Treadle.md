@@ -9,5 +9,7 @@ A developer wishing to create a treadle blackbox must extend [ScalaBlackBox](htt
 | ------ | ---------- | ----------- |
 | getDependencies | - | This specifies what inputs each output depends on. The simplest thing to do here is say that each output depends on all inputs (perhaps this should be a default). Without this information treadle will not guarantee to call inputChanged for the inputs before getOutput is called |
 | inputChanged | name, value | This method will be called whenever the treadle engine has computed a new value for this input, this value provided should, most likely, be saved in an instance variable within the black box |
-| getOutput |
+| getOutput | inputValues, tpe, outputName | This is called when value for outputName from the black box is needed by the treadle engine. It is recommended to ignore the inputValues and instead use what internal values have been saved during the inputChanged call. |
+| clockChanged | transition, clockName | This is called by treadle whenever the value of clockName is computed by the treadle engine, i.e. it will be called even when there is no transition. The implementor should check for the transition they care about and update internal state accordingly |
+
 
