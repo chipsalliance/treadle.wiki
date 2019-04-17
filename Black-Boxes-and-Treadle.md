@@ -1,14 +1,13 @@
 Black boxes are a way of extending the functionality of the Chisel/Firrtl circuit. Treadle is not able to execute the verilog contained in Chisel black boxes, so instead it provides a mechanism by which the developer can implement arbitrary logic in Scala.  The Treadle ScalaBlackBox API is a work in progress.
 
-## Goals
-1. Allow user to implement arbitrary logic in Scala
-1. Provide blackbox information on the sizes and types of it's inputs
-    1. This cannot be determined from the instance name alone
-1. Allow the users to specify dependencies between inputs and output
-    1. The default is that all outputs depend on all inputs
-1. Notify blackbox when an input is updated
-1. Notify blackbox when an input clock is updated
-    1. Include whether the value represents a state transition
-
 ## The Treadle Black Box API
 A developer wishing to create a treadle blackbox must extend [ScalaBlackBox](https://github.com/freechipsproject/treadle/blob/master/src/main/scala/treadle/ScalaBlackBox.scala). A *ScalaBlackBoxFactory* must also be created, this factory is what creates instance of the black box for execution.
+
+## Implementing methods
+
+| method | parameters | description |
+| ------ | ---------- | ----------- |
+| getDependencies | - | This specifies what inputs each output depends on. The simplest thing to do here is say that each output depends on all inputs (perhaps this should be a default). Without this information treadle will not guarantee to call inputChanged for the inputs before getOutput is called |
+| inputChanged | name, value | This method will be called whenever the treadle engine has computed a new value for this input, this value provided should, most likely, be saved in an instance variable within the black box |
+| getOutput |
+
