@@ -11,5 +11,7 @@ A developer wishing to create a treadle blackbox must extend [ScalaBlackBox](htt
 | inputChanged | name, value | This method will be called whenever the treadle engine has computed a new value for this input, this value provided should, most likely, be saved in an instance variable within the black box |
 | getOutput | inputValues, tpe, outputName | This is called when value for outputName from the black box is needed by the treadle engine. It is recommended to ignore the inputValues and instead use what internal values have been saved during the inputChanged call. |
 | clockChanged | transition, clockName | This is called by treadle whenever the value of clockName is computed by the treadle engine, i.e. it will be called even when there is no transition. The implementor should check for the transition they care about and update internal state accordingly |
+| setParams | params | These are parameter values, the same as would be passed to a parameterized verilog black box. The implementation can use the values to configure the black box for this specific instance |
+| outputDependencies | outputName | DO NOT USE, this is an old method scheduled for deprecation |
 
 
